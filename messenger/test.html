@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const siteId = urlParams.get("siteId") || 1;
+      const deploymentId = urlParams.get("deploymentId") || 1;
+
+      function routeToChatTestPage() {
+        window.location = `/chat.html?siteId=${siteId}&deploymentId=${deploymentId}`;
+      }
+
+      function routeToEmbedTestPage() {
+        window.location = `/example_embed_wave.html?siteId=${siteId}&deploymentId=${deploymentId}`;
+      }
+
+      function routeToNewEmbedTestPage() {
+        window.location = `/example_embed.html?siteId=${siteId}&deploymentId=${deploymentId}`;
+      }
+
+      function routeToPreviewTestPage() {
+        window.location = `/example_preview.html?siteId=${siteId}&deploymentId=${deploymentId}`;
+      }
+
+      function routeToSmsTestPage() {
+        window.location = `/sms.html?siteId=${siteId}&deploymentId=${deploymentId}`;
+      }
+    </script>
+    <nav>
+      <a href="javascript:routeToChatTestPage();">chat</a>
+      <a href="javascript:routeToEmbedTestPage();">embed</a>
+      <a href="javascript:routeToNewEmbedTestPage();">new embed</a>
+      <a href="javascript:routeToPreviewTestPage();">preview</a>
+      <a href="javascript:routeToSmsTestPage();">sms</a>
+    </nav>
+  </body>
+</html>

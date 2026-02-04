@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      html,
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      input,
+      textarea {
+        display: block;
+        margin-bottom: 1rem;
+        padding: 10px;
+        width: 100%;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      button {
+        padding: 6px 12px;
+      }
+
+      .container {
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Leave your number and we'll text you back.</h2>
+      <form>
+        <input type="text" name="Name" placeholder="Name" autofocus />
+        <input type="phone" name="Phone" placeholder="Phone" />
+        <textarea name="Message" placeholder="Message"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const siteId = params.get("siteId");
+    const deploymentId = params.get("deploymentId");
+
+    $("form").on("submit", (e) => {
+      e.preventDefault();
+
+      $.ajax({
+        url: `https://localhost:5001/Sms/${siteId}`,
+        method: "post",
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({
+          name: $("[name=Name]").val(),
+          phone: $("[name=Phone]").val(),
+          message: $("[name=Message]").val(),
+          deploymentId: deploymentId
+        })
+      });
+    });
+  </script>
+</html>

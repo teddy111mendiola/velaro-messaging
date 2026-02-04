@@ -1,0 +1,23 @@
+{
+  "name": "Velaro Workspace",
+  "short_name": "Velaro",
+  "description": "Velaro Workspace application",
+  "start_url": "/",
+  "scope": "/",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "Velaro logo icon-color.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "display": "standalone"
+}

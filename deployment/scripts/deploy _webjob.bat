@@ -1,0 +1,1 @@
+call dotnet publish -c Release --no-build /p:PublishProfileFullPath=%WEBJOB_PUBLISH_PROFILE_PATH% server\Velaro.WebJobs.Messaging\Velaro.WebJobs.Messaging.csproj

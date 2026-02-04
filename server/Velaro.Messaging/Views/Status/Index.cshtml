@@ -1,0 +1,20 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <title>Messaging API status</title>
+</head>
+<body>
+<div>
+    <h1>Messaging API</h1>
+    <h3>@ViewBag.Status (@ViewBag.ServerName)</h3>
+    <h3>Redis connection: (@ViewBag.RedisStatus)</h3>
+    <h3>Sql connection: (@ViewBag.SqlStatus)</h3>
+    <h3>@ViewBag.BuildNumber</h3>
+    <h3>HangfireEnabled: @ViewBag.HangfireEnabled</h3>
+</div>
+</body>
+</html>

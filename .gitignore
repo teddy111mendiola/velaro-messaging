@@ -1,0 +1,28 @@
+/client/*azurite*.json
+/client/__blobstorage__/*
+.claude
+.vs
+docs/
+
+# Test scripts (local use only)
+test-auto-resolve.ps1
+
+# Environment files
+.env
+*.env
+.env.local
+
+# Local config notes
+.netsuite-config-notes.md
+*-config-notes.md
+
+# NPM/Yarn auth tokens
+.npmrc
+.yarnrc
+.claude
+/messenger/nul
+/server/Velaro.Messaging/nul
+/nul
+
+#copilot files
+copilot-instructions.md

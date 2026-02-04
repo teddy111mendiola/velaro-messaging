@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #cfd8df;
+    @apply rounded-full;
+  }
+
+  html {
+    font-family: Rubik;
+    font-size: 14px;
+    accent-color: #1670e7;
+  }
+}
+
+@layer components {
+  .input {
+    @apply rounded border h-10 px-2 py-1 hover:border-stone-600 focus:outline-none focus:border-steel-blue-500;
+  }
+
+  .btn-steel {
+    @apply bg-steel-blue-500 hover:bg-steel-blue-600 text-white rounded-full h-10 py-2 px-4;
+  }
+
+  .btn-green {
+    @apply bg-success-green-500 hover:bg-success-green-600 text-white rounded-full h-10 py-2 px-4;
+  }
+
+  .btn-red {
+    @apply bg-crimson-red-600 hover:bg-crimson-red-700 text-white rounded-full h-10 py-2 px-4;
+  }
+
+  .btn-link {
+    @apply rounded py-2 px-4 h-10;
+  }
+}
+
+@layer utilities {
+  .animated {
+    animation-duration: 300ms;
+    animation-fill-mode: both;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .fadeIn {
+    animation-name: fadeIn;
+  }
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  @apply text-sm rounded-[4px] whitespace-nowrap;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  @apply whitespace-nowrap animate-fade-in-quick;
+}
+
+.tooltipsmall .tooltipsmall-text {
+  visibility: hidden;
+  top: 0px;
+  left: 160%;
+  width: max-content;
+  @apply bg-cornflower-blue-500 p-2 rounded-md text-xs;
+}
+
+.tooltipsmall:hover .tooltipsmall-text {
+  visibility: visible;
+}
+
+.tooltipsmall .tooltipsmall-text::after {
+  content: " ";
+  position: absolute;
+  top: 50%;
+  right: 100%; /* To the left of the tooltip */
+  margin-top: -5px;
+  border-width: 5px;
+  border-style: solid;
+  @apply border-cornflower-blue-500;
+  border-color: transparent #2d83f3 transparent transparent;
+}
+
+.aianimation {
+  @apply relative w-full h-32 overflow-hidden rounded-md bg-cornflower-blue-300 animate-fade-in;
+}
+.aianimation::before {
+  background: conic-gradient(
+    rgba(244, 114, 182, 0.9) 0deg,
+    rgba(192, 132, 252, 0.8) 90deg,
+    rgba(114, 212, 252, 0.8) 180deg,
+    rgba(255, 204, 85, 0.9) 290deg,
+    rgba(244, 114, 182, 0.9) 360deg
+  );
+  @apply absolute h-[1500%] w-[125%] top-[-675%] left-[-10%] content-[''] bg-sweet-orange-400 animate-border-spin;
+}
+.aianimation::after {
+  @apply animate-fade-out;
+}
+
+.aianimationcontent {
+  @apply relative w-[calc(100%-10px)] h-[calc(100%-10px)] top-[5px] left-[5px] bg-white;
+}
+
+/* small ai animation */
+.aianimationsmall {
+  @apply relative w-full h-52 overflow-hidden rounded-md bg-cornflower-blue-300 animate-fade-in;
+}
+.aianimationsmall::before {
+  background: conic-gradient(
+    rgba(244, 114, 182, 0.9) 0deg,
+    rgba(192, 132, 252, 0.8) 90deg,
+    rgba(114, 212, 252, 0.8) 180deg,
+    rgba(255, 204, 85, 0.9) 290deg,
+    rgba(244, 114, 182, 0.9) 360deg
+  );
+  @apply absolute h-[650%] w-[150%] top-[-250%] left-[-25%] content-[''] bg-sweet-orange-400 animate-border-spin;
+}
+.aianimationsmall::after {
+  @apply animate-fade-out;
+}
+
+/* @apply absolute h-[150%] w-[150%] top-[-25%] left-[-25%] content-[''] bg-sweet-orange-400 animate-border-spin */
+/* @apply absolute w-[calc(100%-2px)] h-[calc(100%-2px)] top-[1px] left-[1px] bg-gradient-to-b from-white to-gray-500 rounded-md; */
+
+/* background: conic-gradient(
+  rgba(244, 114, 182, 0.9) 0deg,
+  rgba(192, 132, 252, 0.8) 90deg,
+  rgba(114, 212, 252, 0.7) 180deg,
+  rgba(255, 204, 85, 0.9) 270deg,
+  rgba(244, 114, 182, 0.9) 360deg
+);
+@apply absolute h-[450%] w-[250%] top-[-175%] left-[-75%] content-[''] bg-sweet-orange-400 animate-border-spin; */
+
+/* background: conic-gradient(
+  rgba(244, 114, 182, 0.9) 0deg,
+  rgba(192, 132, 252, 0.8) 0deg,
+  transparent 260deg
+); */
+
+@theme {
+  --animate-hide: hide 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-down-and-fade: slideDownAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-left-and-fade: slideLeftAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up-and-fade: slideUpAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-right-and-fade: slideRightAndFade 150ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes hide {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes slideDownAndFade {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideLeftAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes slideUpAndFade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideRightAndFade {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

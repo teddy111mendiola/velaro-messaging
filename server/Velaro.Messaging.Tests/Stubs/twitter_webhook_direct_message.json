@@ -1,0 +1,53 @@
+﻿{
+  "for_user_id": "1374431200924770308",
+  "direct_message_events": [
+    {
+      "type": "message_create",
+      "id": "1376598343728705541",
+      "created_timestamp": "1617041595762",
+      "message_create": {
+        "target": {
+          "recipient_id": "1374431200924770308"
+        },
+        "sender_id": "1376594081040699392",
+        "message_data": {
+          "text": "hi there. how are you today?",
+          "entities": {
+            "hashtags": [],
+            "symbols": [],
+            "user_mentions": [],
+            "urls": []
+          }
+        }
+      }
+    }
+  ],
+  "users": {
+    "1376594081040699392": {
+      "id": "1376594081040699392",
+      "created_timestamp": "1617040584817",
+      "name": "ryan dev test",
+      "screen_name": "ryandevtest1",
+      "protected": false,
+      "verified": false,
+      "followers_count": 0,
+      "friends_count": 0,
+      "statuses_count": 0,
+      "profile_image_url": "http://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+      "profile_image_url_https": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png"
+    },
+    "1374431200924770308": {
+      "id": "1374431200924770308",
+      "created_timestamp": "1616524917651",
+      "name": "Ryan Whitmire",
+      "screen_name": "RyanWhitmire7",
+      "protected": false,
+      "verified": false,
+      "followers_count": 0,
+      "friends_count": 0,
+      "statuses_count": 0,
+      "profile_image_url": "http://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+      "profile_image_url_https": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png"
+    }
+  }
+}

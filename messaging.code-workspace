@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "path": "client"
+    },
+    {
+      "path": "messenger"
+    }
+  ],
+  "settings": {
+    "typescript.tsdk": "messenger\\node_modules\\typescript\\lib"
+  }
+}

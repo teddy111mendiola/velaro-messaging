@@ -1,0 +1,3 @@
+call dotnet publish -c Release --no-build /p:PublishProfileFullPath=%PUBLISH_PROFILE_PATH% server\Velaro.Messaging\Velaro.Messaging.csproj
+call dotnet publish -c Release --no-build /p:PublishProfileFullPath=%WEBJOB_PUBLISH_PROFILE_PATH% server\Velaro.WebJobs.Messaging\Velaro.WebJobs.Messaging.csproj
+call az storage blob upload-batch --destination $web --connection-string %MESSAGING_STORAGE_CONNECTION_STRING% --source client\dist

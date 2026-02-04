@@ -1,0 +1,147 @@
+@import "@fortawesome/fontawesome-free/css/svg-with-js.min.css";
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CONTROLS */
+
+.input {
+  @apply rounded border px-2 py-1 hover:border-gray-800 focus:outline-none focus:border-cornflower-blue-600;
+}
+
+.btn-blue {
+  @apply bg-cornflower-blue-600 hover:bg-cornflower-blue-800 text-white rounded py-2 px-4;
+}
+
+.btn-green {
+  @apply bg-success-green-600 hover:bg-success-green-800 text-white rounded py-2 px-4;
+}
+
+.btn-red {
+  @apply bg-crimson-red-600 hover:bg-crimson-red-700 text-white rounded py-2 px-4;
+}
+
+.btn-link {
+  @apply rounded py-2 px-4;
+}
+
+.animated {
+  animation-duration: 300ms;
+  animation-fill-mode: both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation-name: fade-in;
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.zoom-in {
+  animation-name: zoom-in;
+}
+
+@keyframes rotate-in {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.rotate-in {
+  animation-name: rotate-in;
+}
+
+.velaro-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #000000c2;
+  z-index: 1;
+}
+.velaro-action-popover-container {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 60px;
+  bottom: 0;
+  width: 100%;
+  background-color: white;
+  z-index: 2;
+  border-top-left-radius: 180px;
+  border-top-right-radius: 180px;
+  animation-duration: 300ms;
+  animation-fill-mode: both;
+  animation-name: velaro-messenger-slide;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  @apply text-sm rounded-[4px];
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  @apply animate-fade-in-quick;
+}
+
+.tooltipsmall .tooltipsmall-text {
+  visibility: hidden;
+  top: 0px;
+  left: 160%;
+  width: max-content;
+  @apply bg-cornflower-blue-500 p-2 rounded-md text-xs;
+}
+
+.tooltipsmall:hover .tooltipsmall-text {
+  visibility: visible;
+}
+
+.tooltipsmall .tooltipsmall-text::after {
+  content: " ";
+  position: absolute;
+  top: 50%;
+  right: 100%; /* To the left of the tooltip */
+  margin-top: -5px;
+  border-width: 5px;
+  border-style: solid;
+  @apply border-cornflower-blue-500;
+  border-color: transparent #2d83f3 transparent transparent;
+}
+
+a {
+  @apply underline;
+}
+
+@layer base {
+  html {
+    font-family: Rubik;
+    font-size: 14px;
+    accent-color: #1670e7;
+  }
+}

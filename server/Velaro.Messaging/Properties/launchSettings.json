@@ -1,0 +1,17 @@
+﻿{
+  "profiles": {
+    "Velaro.Messaging": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:5001",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "NETSUITE_COMPANY": "TSTDRV923779",
+        "NETSUITE_TOKEN": "b94b807bfa65a19dbeb71275afc99e8f755dbc7c8ef312a180f8ba4ed6499a77",
+        "NETSUITE_TOKEN_SECRET": "051dfadf571899c8bd67023529b8fabb2faff60dc35a8092643fa1fd30a9944f",
+        "PYTHON_EXECUTABLE_LOCAL" : "C:\\Users\\Jonny\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "WEB_SCRAPER_SCRIPT_PATH_LOCAL" : "C:\\Users\\Jonny\\Desktop\\Velaro\\VelaroWebScraper.py"
+      }
+    }
+  }
+}

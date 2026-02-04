@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Live Preview | Velaro</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/Velaro_Logo_Icon Full color.svg" id="favicon" />
+  <!-- Preload critical assets -->
+  <link rel="preload" href="assets/images/Velaro Logo Color.svg" as="image" />
+  <link rel="preload" href="assets/images/Velaro_Logo_White.svg" as="image" />
+  <link rel="preload" href="assets/images/heroImage.png" as="image" />
+  <link rel="preload" href="assets/images/dmHeroImage.png" as="image" />
+
+  <!-- Rubik font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="min-h-screen">
+  <!-- iframe background -->
+  <iframe id="dynamicIframe" class="iframe-background" title="Website Preview"></iframe>
+
+  <!-- iframe Error Overlay -->
+  <div id="iframeErrorOverlay" class="iframe-error-overlay">
+    <div class="iframe-error-content">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="iframe-error-icon">
+        <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" opacity="0.5"/>
+        <path d="M12 8v4m0 4h.01" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      </svg>
+      <h2 class="iframe-error-title">Unable to Load Website</h2>
+      <p class="iframe-error-message">
+        This website cannot be displayed in an iframe due to security restrictions.
+      </p>
+      <p class="iframe-error-hint">
+        Try uploading a screenshot of the website instead, or test with a different URL.
+      </p>
+    </div>
+  </div>
+
+  <div class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <header
+      class="flex justify-between items-center w-full pt-10 pb-6 px-16 sm:px-20 md:px-24 lg:px-32 xl:px-40 2xl:px-[160px]">
+      <div class="pl-4">
+        <img id="logo-light" src="assets/images/Velaro Logo Color.svg" width="120" height="32" alt="Velaro Logo" />
+        <img id="logo-dark" src="assets/images/Velaro_Logo_White.svg" width="120" height="32" alt="Velaro Logo"
+          style="display: none" />
+      </div>
+      <!-- Theme toggle -->
+      <div class="flex items-center p-4">
+        <label id="theme-label" for="theme-toggle" class="mr-3 text-sm theme-label">Light Mode</label>
+        <div id="theme-toggle" class="switch" data-checked="false" onclick="toggleTheme()">
+          <div class="switch-thumb">
+            <img id="sun-icon" src="assets/images/sun.svg" width="16" height="16" alt="Sun" />
+            <img id="moon-icon" src="assets/images/moon-01.svg" width="16" height="16" alt="Moon"
+              style="display: none" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero-section" class="py-20 px-4">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 id="hero-heading" class="font-medium mb-4">
+          Test Your Chat in Action
+        </h1>
+        <p class="hero-description">
+          This interactive test page helps you simulate how your chat window
+          would look like on a real website.
+        </p>
+        <div class="flex justify-center gap-4 mb-6">
+          <button id="reloadTestBtn" class="btn btn-outline hero-button">
+            Reload test
+          </button>
+          <button id="openInboxBtn" class="btn btn-outline hero-button">
+            Open Inbox
+          </button>
+        </div>
+        <div class="relative flex justify-center">
+          <div id="hero-container" class="hero-container">
+            <img id="background-blur-light" src="assets/images/Background+Blur.png" alt="Background Glow Effect" class="background-blur" />
+            <img id="background-blur-dark" src="assets/images/Background+Blur-dm.png"
+              alt="Background Glow Effect Dark Mode" class="background-blur background-blur-dark" />
+
+            <img id="hero-light" src="assets/images/heroImage.png" alt="Hero Chat Preview" class="hero-image" />
+            <img id="hero-dark" src="assets/images/dmHeroImage.png" alt="Hero Chat Preview" class="hero-image hero-image-dark" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-20 px-4 how-it-works-section" id="how-it-works-section">
+      <div class="max-w-7xl mx-auto text-center">
+        <div class="flex justify-center mb-4">
+          <span class="how-it-works-badge">How it works</span>
+        </div>
+        <h2 id="how-it-works-heading" class="font-medium mb-2 max-w-2xl mx-auto">
+          Preview your chat window in a realistic, interactive environment.
+        </h2>
+        <p class="how-it-works-description">
+        </p>
+        <div id="feature-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto feature-cards-grid">
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-center footer">
+      &copy; Velaro 2025. All rights reserved.
+    </footer>
+  </div>
+
+  <div id="myDraggableModal" class="draggable-modal" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle">
+    <div class="modal-header" id="modalHeader">
+      <div class="modal-header-content">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="modal-drag-handle">
+          <circle cx="9" cy="6" r="1.5" fill="currentColor"/>
+          <circle cx="9" cy="12" r="1.5" fill="currentColor"/>
+          <circle cx="9" cy="18" r="1.5" fill="currentColor"/>
+          <circle cx="15" cy="6" r="1.5" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1.5" fill="currentColor"/>
+          <circle cx="15" cy="18" r="1.5" fill="currentColor"/>
+        </svg>
+        <span id="modalHeaderTitle" class="modal-header-title">Preview Settings</span>
+      </div>
+      <div class="modal-header-actions">
+        <button class="modal-collapse modal-collapse-btn" id="modalCollapseBtn" aria-label="Collapse panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 9l-7 7-7-7" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <h2 class="section-title">Theme Controls</h2>
+      <div class="mb-3">
+        <label class="label-title">Text Color</label>
+        <div class="color-box" id="textColorBox">
+          <div id="textColorPreview" class="color-preview" style="background:#000000;"></div>
+          <span id="textColorValue" class="color-value">#000000</span>
+          <input type="color" id="textColor" class="color-input" value="#000000">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="label-title">Background Color</label>
+        <div class="color-box" id="bgColorBox">
+          <div id="bgColorPreview" class="color-preview" style="background:#e6f3ff;"></div>
+          <span id="bgColorValue" class="color-value">#e6f3ff</span>
+          <input type="color" id="bgColor" class="color-input" value="#e6f3ff">
+        </div>
+      </div>
+
+      <h2 class="section-title section-title-spaced">Preview Source</h2>
+
+      <!-- Upload Image Background -->
+      <div class="upload-section">
+        <label class="label-title upload-label">Upload Image Background</label>
+
+        <div id="imagePreviewContainer" class="image-preview-container">
+          <div class="image-preview-inner">
+            <div class="image-preview-content">
+              <img id="uploadedImagePreview" src="" alt="Preview" class="uploaded-image-preview" />
+              <span id="uploadedFileName" class="uploaded-file-name"></span>
+            </div>
+            <button id="removeImageBtn" class="remove-image-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="uploadArea" class="upload-area">
+          Drag & Drop your file or <span class="upload-area-browse">Browse</span>
+        </div>
+
+        <input type="file" id="uploadToggle" accept="image/png,image/jpeg" class="upload-input" />
+
+        <div class="upload-helper-text">
+          Supports PNG, JPG • Recommended for best preview quality
+        </div>
+      </div>
+
+      <!-- iframe URL Input -->
+      <div class="iframe-url-section">
+        <div class="iframe-label-wrapper">
+          <label class="label-title">
+            Add URL (iframe)
+            <div class="info-icon-container">
+              <svg class="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 16v-4m0-4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div class="info-tooltip">
+                Some websites may block iframe loading for security reasons
+                <div class="tooltip-arrow"></div>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="iframe-input-wrapper">
+          <input type="url" id="iframeUrlInput" class="text-input" placeholder="https://your-website.com" />
+          <button id="loadIframeBtn" class="load-iframe-btn">
+            Load URL
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="resetThemeBtn" class="reset-btn">Reset to Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal and Draggable Functionality -->
+  <script>
+// Modal and Draggable Functionality
+
+// Info tooltip
+const infoIcon = document.querySelector('.info-icon-container');
+const infoTooltip = document.querySelector('.info-tooltip');
+
+if (infoIcon && infoTooltip) {
+  infoIcon.addEventListener('mouseenter', () => {
+    const rect = infoIcon.getBoundingClientRect();
+    const tooltipRect = infoTooltip.getBoundingClientRect();
+
+    infoTooltip.style.left = `${rect.left + rect.width / 2}px`;
+    infoTooltip.style.top = `${rect.top - tooltipRect.height - 10}px`;
+    infoTooltip.style.transform = 'translateX(-50%)';
+    infoTooltip.style.opacity = '1';
+    infoTooltip.style.pointerEvents = 'auto';
+  });
+
+  infoIcon.addEventListener('mouseleave', () => {
+    infoTooltip.style.opacity = '0';
+    infoTooltip.style.pointerEvents = 'none';
+  });
+}
+
+// Modal collapse/expand
+const modal = document.getElementById('myDraggableModal');
+const collapseBtn = document.getElementById('modalCollapseBtn');
+const modalBody = document.querySelector('.modal-body');
+const header = document.getElementById('modalHeader');
+
+let isCollapsed = false;
+
+collapseBtn.addEventListener('click', () => {
+  isCollapsed = !isCollapsed;
+
+  if (isCollapsed) {
+    modalBody.style.display = 'none';
+    collapseBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    `;
+    collapseBtn.setAttribute('aria-label', 'Expand panel');
+  } else {
+    modalBody.style.display = 'block';
+    collapseBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M19 9l-7 7-7-7" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    `;
+    collapseBtn.setAttribute('aria-label', 'Collapse panel');
+  }
+});
+
+// Draggable
+(function makeDraggable(el, handle) {
+  let isPointerDown = false;
+  let startX = 0, startY = 0;
+  let origX = 0, origY = 0;
+
+  const onPointerDown = (e) => {
+    if (e.type === 'mousedown' && e.button !== 0) return;
+    isPointerDown = true;
+    const p = getEventPoint(e);
+    startX = p.x; startY = p.y;
+
+    const rect = el.getBoundingClientRect();
+    origX = rect.left; origY = rect.top;
+
+    document.addEventListener('mousemove', onPointerMove);
+    document.addEventListener('mouseup', onPointerUp);
+    document.addEventListener('touchmove', onPointerMove, { passive: false });
+    document.addEventListener('touchend', onPointerUp);
+
+    e.preventDefault();
+  };
+
+  const onPointerMove = (e) => {
+    if (!isPointerDown) return;
+    const p = getEventPoint(e);
+    const dx = p.x - startX;
+    const dy = p.y - startY;
+
+    let newLeft = origX + dx;
+    let newTop = origY + dy;
+
+    // Keep on-screen
+    const pad = 8;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const maxLeft = window.innerWidth - w - pad;
+    const maxTop = window.innerHeight - h - pad;
+    newLeft = Math.min(Math.max(pad, newLeft), maxLeft);
+    newTop = Math.min(Math.max(pad, newTop), maxTop);
+
+    el.style.left = newLeft + 'px';
+    el.style.top = newTop + 'px';
+
+    e.preventDefault();
+  };
+
+  const onPointerUp = () => {
+    isPointerDown = false;
+    document.removeEventListener('mousemove', onPointerMove);
+    document.removeEventListener('mouseup', onPointerUp);
+    document.removeEventListener('touchmove', onPointerMove);
+    document.removeEventListener('touchend', onPointerUp);
+  };
+
+  function getEventPoint(e) {
+    if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    return { x: e.clientX, y: e.clientY };
+  }
+
+  handle.addEventListener('mousedown', onPointerDown);
+  handle.addEventListener('touchstart', onPointerDown, { passive: false });
+})(modal, header);
+
+// Position modal on load and hide on mobile
+window.addEventListener('DOMContentLoaded', () => {
+  const isMobile = window.matchMedia('(max-width: 800px)').matches ||
+                   /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    modal.style.display = 'none';
+  } else {
+    modal.style.left = '24px';
+    modal.style.top = '80px';
+  }
+});
+  </script>
+
+  <!-- Feature Cards Generation -->
+  <script>
+// Feature Cards
+const features = [
+  {
+    icon: "lightning-02.svg",
+    title: "Load a Chat Window",
+    desc: "Check the design of your chat window and team assignments."
+  },
+  {
+    icon: "users-01.svg",
+    title: "Simulate Visitor Sessions",
+    desc: "Mimic visitor actions including messaging, inactivity, or form submission."
+  },
+  {
+    icon: "Workflow.svg",
+    title: "Preview Workflows and Bots",
+    desc: "Test workflows and chatbot responses as if they're happening on your site."
+  },
+  {
+    icon: "sun-blue.svg",
+    title: "Toggle Light/Dark Mode",
+    desc: "Switch between modes to test visibility, contrast, and consistency."
+  },
+  {
+    icon: "palette.svg",
+    title: "Theme Controls",
+    desc: "Customize text and background colors to match your brand and chat window."
+  },
+  {
+    icon: "upload-01.svg",
+    title: "Upload a Site Screenshot",
+    desc: "Drop in a screenshot of your website to preview realistic visual context."
+  }
+];
+
+const container = document.getElementById("feature-cards");
+features.forEach((f) => {
+  const c = document.createElement("div");
+  c.className = "card p-6 transition-shadow duration-200 hover:shadow-md";
+  c.innerHTML = `
+    <div class="card-header flex mb-4">
+      <img src="assets/images/${f.icon}" alt="${f.title} icon" class="w-8 h-8" />
+    </div>
+    <div class="card-content">
+      <h3 class="text-lg font-semibold mb-2 text-foreground">${f.title}</h3>
+      <p class="text-sm text-muted-foreground">${f.desc}</p>
+    </div>
+  `;
+  container.appendChild(c);
+});
+  </script>
+
+
+  <script>
+    function reload() {
+      const form = document.forms.QueryStringForm;
+      var data = new FormData(form);
+      const params = new URLSearchParams(window.location.search);
+      if (data.get("siteId") && data.get("deploymentId")) {
+        params.set("siteId", data.get("siteId"));
+        params.set("deploymentId", data.get("deploymentId"));
+        window.location.search = params.toString();
+      }
+      const iframeUrl = data.get("iframeUrl");
+      if (iframeUrl) {
+        const iframe = top.document.getElementById("dynamicIframe");
+        if (
+          iframeUrl.startsWith("http://") ||
+          iframeUrl.startsWith("https://")
+        ) {
+          iframe.src = iframeUrl;
+          iframe.style.display = "block";
+        } else {
+          alert("Please enter a valid URL starting with http:// or https://");
+          iframe.style.display = "none";
+        }
+      }
+
+      const imageUrl = data.get("imageUrl");
+      if (imageUrl) {
+        const image = top.document.getElementById("dynamicImg");
+        if (
+          imageUrl.startsWith("http://") ||
+          imageUrl.startsWith("https://")
+        ) {
+          image.src = imageUrl;
+          image.style.display = "block";
+        } else {
+          alert("Please enter a valid URL starting with http:// or https://");
+          image.style.display = "none";
+        }
+      }
+    }
+
+    function routeToEmbedTestPage() {
+      const params = new URLSearchParams(window.location.search);
+      const siteId = params.get("siteId");
+      const deploymentId = params.get("deploymentId");
+      window.location = `/example_embed_business.html?siteId=${siteId}&deploymentId=${deploymentId}`;
+    }
+  </script>
+
+  <!-- Messenger Initialization -->
+  <script type="module">
+// Messenger Initialization
+const params = new URLSearchParams(window.location.search);
+const siteId = params.get("siteId");
+const deploymentId = params.get("deploymentId");
+
+window.__velaro = window.__velaro || {
+  siteId,
+  deploymentId,
+  zIndex: "9999"
+};
+
+// SDK loader
+(function (n, t, c) {
+  function i(n) {
+    return e._h ? e._h.apply(null, n) : e._q.push(n);
+  }
+  var e = {
+    _q: [],
+    _h: null,
+    _v: "1.0",
+    on: function () {
+      i(["on", c.call(arguments)]);
+    },
+    once: function () {
+      i(["once", c.call(arguments)]);
+    },
+    off: function () {
+      i(["off", c.call(arguments)]);
+    },
+    get: function () {
+      if (!e._h)
+        throw new Error("[Messenger] You can't use getters before load.");
+      return i(["get", c.call(arguments)]);
+    },
+    call: function () {
+      i(["call", c.call(arguments)]);
+    },
+    init: function () {
+      var n = t.createElement("script");
+      (n.async = !0),
+        (n.type = "module"),
+        (n.src = import.meta.env.VITE_MESSENGER_EMBED_URL),
+        t.head.appendChild(n);
+    }
+  };
+  !n.__velaro.asyncInit && e.init(), (n.Messenger = n.Messenger || e);
+})(window, document, [].slice);
+
+// Event listeners
+window.addEventListener("DOMContentLoaded", function () {
+  (function () {
+    Messenger.on("visibility_changed", (visibility) => {
+      console.log("visibility changed", visibility);
+    });
+
+    Messenger.on("ready", () => {
+      console.log(Messenger.get("visibility"));
+      console.log("ready");
+    });
+  })();
+});
+  </script>
+
+  <script>
+    // Helper functions
+    function clearImageState() {
+      document.getElementById("imagePreviewContainer").style.display = "none";
+      document.getElementById("uploadArea").style.display = "flex";
+    }
+
+    function clearIframeState() {
+      const iframe = document.getElementById("dynamicIframe");
+      const errorOverlay = document.getElementById("iframeErrorOverlay");
+      iframe.style.display = "none";
+      iframe.src = "";
+      errorOverlay.style.display = "none";
+      document.getElementById("iframeUrlInput").value = "";
+    }
+
+    function restoreDefaultState() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("hero-light").style.display = isDark ? "none" : "block";
+      document.getElementById("hero-dark").style.display = isDark ? "block" : "none";
+      document.getElementById("background-blur-light").style.display = isDark ? "none" : "block";
+      document.getElementById("background-blur-dark").style.display = isDark ? "block" : "none";
+      document.querySelector("header").style.display = "flex";
+      document.getElementById("hero-heading").style.visibility = "visible";
+      document.querySelector("section.py-20 p").style.visibility = "visible";
+      document.querySelector(".flex.justify-center.gap-4.mb-6").style.visibility = "visible";
+    }
+
+    function hexToHsl(hex) {
+      hex = hex.replace('#', '');
+      let r = parseInt(hex.substring(0, 2), 16) / 255;
+      let g = parseInt(hex.substring(2, 4), 16) / 255;
+      let b = parseInt(hex.substring(4, 6), 16) / 255;
+
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+
+      if (max === min) {
+        h = s = 0;
+      } else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+
+      h = Math.round(h * 360);
+      s = Math.round(s * 100);
+      l = Math.round(l * 100);
+
+      return `${h} ${s}% ${l}%`;
+    }
+  </script>
+
+  <!-- Preview - Image Upload and iframe Loading -->
+  <script>
+// Preview - Image Upload and iframe Loading
+
+// Upload drag and drop
+const uploadArea = document.getElementById("uploadArea");
+const uploadToggle = document.getElementById("uploadToggle");
+const imagePreviewContainer = document.getElementById("imagePreviewContainer");
+const uploadedImagePreview = document.getElementById("uploadedImagePreview");
+const uploadedFileName = document.getElementById("uploadedFileName");
+const removeImageBtn = document.getElementById("removeImageBtn");
+
+const handleImageFile = (file) => {
+  const reader = new FileReader();
+  reader.onload = function (event) {
+    const imageData = event.target.result;
+
+    document.body.style.background = `url(${imageData}) no-repeat center/cover fixed`;
+    document.body.style.backgroundSize = "cover";
+    document.body.style.minHeight = "100vh";
+
+    uploadedImagePreview.src = imageData;
+    uploadedFileName.textContent = file.name;
+    imagePreviewContainer.style.display = "block";
+    uploadArea.style.display = "none";
+
+    clearIframeState();
+
+    document.getElementById("hero-light").style.display = "none";
+    document.getElementById("hero-dark").style.display = "none";
+    document.getElementById("background-blur-light").style.display = "none";
+    document.getElementById("background-blur-dark").style.display = "none";
+    document.querySelector("header").style.display = "none";
+    document.getElementById("hero-heading").style.visibility = "hidden";
+    document.querySelector("section.py-20 p").style.visibility = "hidden";
+    document.querySelector(".flex.justify-center.gap-4.mb-6").style.visibility = "hidden";
+  };
+  reader.readAsDataURL(file);
+};
+
+uploadArea.addEventListener("click", (e) => {
+  e.preventDefault();
+  uploadToggle.click();
+});
+
+uploadToggle.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    handleImageFile(file);
+    uploadToggle.value = '';
+  }
+});
+
+uploadArea.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  uploadArea.style.background = "#eff6ff";
+  uploadArea.style.borderColor = "#3b82f6";
+});
+
+uploadArea.addEventListener("dragleave", () => {
+  uploadArea.style.background = "#f8fafc";
+  uploadArea.style.borderColor = "#cbd5e1";
+});
+
+uploadArea.addEventListener("drop", (e) => {
+  e.preventDefault();
+  uploadArea.style.background = "#f8fafc";
+  uploadArea.style.borderColor = "#cbd5e1";
+
+  const file = e.dataTransfer.files[0];
+  if (file && (file.type === "image/png" || file.type === "image/jpeg")) {
+    handleImageFile(file);
+  } else if (file) {
+    alert("Please upload a PNG or JPG file.");
+  }
+});
+
+removeImageBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  const iframe = document.getElementById("dynamicIframe");
+  const errorOverlay = document.getElementById("iframeErrorOverlay");
+  const iframeActive = iframe.style.display !== "none" || errorOverlay.style.display !== "none";
+
+  clearImageState();
+
+  if (!iframeActive) {
+    const currentBgColor = document.getElementById("bgColor").value;
+    const bgHsl = hexToHsl(currentBgColor);
+    document.body.style.background = `hsl(${bgHsl})`;
+    document.body.style.minHeight = "100vh";
+    restoreDefaultState();
+  }
+});
+
+// iframe URL handler
+const loadIframeBtn = document.getElementById("loadIframeBtn");
+loadIframeBtn.addEventListener("click", () => {
+  const iframeUrl = document.getElementById("iframeUrlInput").value.trim();
+  const iframe = document.getElementById("dynamicIframe");
+  const errorOverlay = document.getElementById("iframeErrorOverlay");
+
+  if (!iframeUrl) {
+    alert("Please enter a valid URL");
+    return;
+  }
+
+  if (!iframeUrl.startsWith("http://") && !iframeUrl.startsWith("https://")) {
+    alert("Please enter a valid URL starting with http:// or https://");
+    return;
+  }
+
+  const currentBgColor = document.getElementById("bgColor").value;
+  const bgHsl = hexToHsl(currentBgColor);
+  document.body.style.background = `hsl(${bgHsl})`;
+  document.body.style.minHeight = "100vh";
+
+  errorOverlay.style.display = "none";
+  clearImageState();
+
+  iframe.src = iframeUrl;
+  iframe.style.display = "block";
+  iframe.style.zIndex = "-1";
+
+  iframe.onload = () => {
+    errorOverlay.style.display = "none";
+    iframe.style.display = "block";
+  };
+
+  iframe.onerror = () => {
+    iframe.style.display = "none";
+    errorOverlay.style.display = "flex";
+  };
+
+  document.getElementById("hero-light").style.display = "none";
+  document.getElementById("hero-dark").style.display = "none";
+  document.getElementById("background-blur-light").style.display = "none";
+  document.getElementById("background-blur-dark").style.display = "none";
+  document.querySelector("header").style.display = "none";
+  document.getElementById("hero-heading").style.visibility = "hidden";
+  document.querySelector("section.py-20 p").style.visibility = "hidden";
+  document.querySelector(".flex.justify-center.gap-4.mb-6").style.visibility = "hidden";
+});
+  </script>
+
+  <!-- Theme Toggle and Color Pickers -->
+  <script>
+// Theme Toggle and Color Pickers
+
+// Theme toggle
+function toggleTheme() {
+  const sw = document.getElementById("theme-toggle");
+  const on = sw.getAttribute("data-checked") === "true";
+  sw.setAttribute("data-checked", (!on).toString());
+
+  const isDark = !on;
+
+  document.documentElement.classList.toggle("dark", isDark);
+  if (isDark) {
+    document.body.style.background = "#111827";
+    document.body.style.color = "#f9fafb";
+  } else {
+    document.body.style.background = "#ffffff";
+    document.body.style.color = "#000000";
+  }
+
+  document.getElementById("theme-label").textContent = isDark ? "Dark Mode" : "Light Mode";
+  document.getElementById("sun-icon").style.display = isDark ? "none" : "block";
+  document.getElementById("moon-icon").style.display = isDark ? "block" : "none";
+  document.getElementById("logo-light").style.display = isDark ? "none" : "block";
+  document.getElementById("logo-dark").style.display = isDark ? "block" : "none";
+
+  const favicon = document.getElementById("favicon");
+  favicon.href = isDark
+    ? "assets/images/favicon/Velaro_Logo_Icon White.svg"
+    : "assets/images/favicon/Velaro_Logo_Icon Full color.svg";
+
+  document.getElementById("hero-light").style.display = isDark ? "none" : "block";
+  document.getElementById("hero-dark").style.display = isDark ? "block" : "none";
+  document.getElementById("background-blur-light").style.display = isDark ? "none" : "block";
+  document.getElementById("background-blur-dark").style.display = isDark ? "block" : "none";
+
+  const howItWorksSection = document.getElementById("how-it-works-section");
+  howItWorksSection.style.background = isDark ? "#1f2937" : "#ffffff";
+  document.documentElement.style.setProperty(
+    "--background",
+    isDark ? "220 15% 10%" : "210 100% 95%"
+  );
+  document.documentElement.style.setProperty(
+    "--foreground",
+    isDark ? "0 0% 95%" : "0 0% 3.9%"
+  );
+}
+
+// Initialize theme based on system preference
+if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  toggleTheme();
+}
+
+// Color pickers
+const textBox = document.getElementById("textColorBox");
+const textInput = document.getElementById("textColor");
+const bgBox = document.getElementById("bgColorBox");
+const bgInput = document.getElementById("bgColor");
+
+textBox.addEventListener("click", () => textInput.click());
+
+textInput.addEventListener("input", (e) => {
+  const value = e.target.value;
+  document.getElementById("textColorValue").textContent = value;
+  document.getElementById("textColorPreview").style.background = value;
+  const hsl = hexToHsl(value);
+  document.documentElement.style.setProperty('--foreground', hsl);
+  document.body.style.color = `hsl(${hsl})`;
+
+  const currentBgColor = document.getElementById("bgColor").value;
+  const bgHsl = hexToHsl(currentBgColor);
+  document.body.style.background = `hsl(${bgHsl})`;
+  document.body.style.minHeight = "100vh";
+
+  clearImageState();
+  clearIframeState();
+  restoreDefaultState();
+});
+
+bgBox.addEventListener("click", () => bgInput.click());
+
+bgInput.addEventListener("input", (e) => {
+  const value = e.target.value;
+  document.getElementById("bgColorValue").textContent = value;
+  document.getElementById("bgColorPreview").style.background = value;
+  const hsl = hexToHsl(value);
+  document.documentElement.style.setProperty('--background', hsl);
+
+  clearImageState();
+  clearIframeState();
+  restoreDefaultState();
+
+  document.body.style.background = `hsl(${hsl})`;
+  document.body.style.minHeight = "100vh";
+});
+
+// Reset theme to default
+function resetThemeToDefault() {
+  const defaultText = "#000000";
+  const defaultBg = "#e6f3ff";
+
+  document.getElementById("textColorPreview").style.background = defaultText;
+  document.getElementById("textColorValue").textContent = defaultText;
+  document.getElementById("bgColorPreview").style.background = defaultBg;
+  document.getElementById("bgColorValue").textContent = defaultBg;
+  document.getElementById("textColor").value = defaultText;
+  document.getElementById("bgColor").value = defaultBg;
+
+  document.body.style.color = defaultText;
+  document.body.style.background = defaultBg;
+  document.body.style.minHeight = "100vh";
+
+  document.documentElement.style.setProperty('--foreground', hexToHsl(defaultText));
+  document.documentElement.style.setProperty('--background', hexToHsl(defaultBg));
+
+  clearImageState();
+  clearIframeState();
+  restoreDefaultState();
+}
+
+document.getElementById("resetThemeBtn").addEventListener("click", resetThemeToDefault);
+
+// Button handlers
+document.getElementById("reloadTestBtn").addEventListener("click", () => {
+  window.location.reload();
+});
+
+document.getElementById("openInboxBtn").addEventListener("click", () => {
+  const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+  const conversationsUrl = isLocal ? "https://localhost:9001/conversations" : "/conversations";
+  window.open(conversationsUrl, "_blank");
+});
+  </script>
+</body>
+
+</html>
